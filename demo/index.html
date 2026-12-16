@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrida Fácil: demonstração</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="aviso">Demonstração com dados fictícios. Nada do que você digita é salvo ou enviado.</p>
+<header>
+  <h1>Corrida Fácil</h1>
+  <p>Quanto sobra de verdade depois de um dia dirigindo.</p>
+</header>
+<main>
+  <section id="painel" class="largo">
+    <h2>Semana de exemplo</h2>
+    <div class="painel">
+      <div>
+        <p class="rotulo">Lucro da semana</p>
+        <p class="destaque" id="p-lucro"></p>
+        <dl>
+          <div><dt>Ganhos</dt><dd id="p-ganhos"></dd></div>
+          <div><dt>Custos</dt><dd id="p-custos"></dd></div>
+          <div><dt>Lucro por hora</dt><dd id="p-hora"></dd></div>
+          <div><dt>Lucro por km</dt><dd id="p-km"></dd></div>
+          <div><dt>Horas dirigindo</dt><dd id="p-horas"></dd></div>
+        </dl>
+      </div>
+      <figure>
+        <figcaption>Lucro por dia, em reais</figcaption>
+        <ol id="p-grafico"></ol>
+      </figure>
+    </div>
+  </section>
+
+  <section id="dia">
+    <h2>Simular um dia</h2>
+    <form id="form-dia">
+      <label>Ganhos (R$)<input id="d-ganhos" inputmode="decimal" value="280"></label>
+      <label>Combustível (R$)<input id="d-comb" inputmode="decimal" value="75"></label>
+      <label>Outros gastos (R$)<input id="d-gastos" inputmode="decimal" value="20"></label>
+      <label>Km rodados<input id="d-km" inputmode="decimal" value="180"></label>
+      <label>Início<input id="d-inicio" type="time" value="16:00"></label>
+      <label>Término<input id="d-fim" type="time" value="01:00"></label>
+      <label>Pausa (min)<input id="d-pausa" inputmode="numeric" value="60"></label>
+    </form>
+    <dl aria-live="polite">
+      <div class="forte"><dt>Lucro do dia</dt><dd id="d-lucro"></dd></div>
+      <div><dt>Tempo trabalhado</dt><dd id="d-horas"></dd></div>
+      <div><dt>Lucro por hora</dt><dd id="d-hora"></dd></div>
+      <div><dt>Lucro por km</dt><dd id="d-porkm"></dd></div>
+    </dl>
+  </section>
+
+  <section id="posto">
+    <h2>Etanol ou gasolina?</h2>
+    <form id="form-posto">
+      <label>Etanol (R$/L)<input id="posto-etanol" inputmode="decimal" value="4,20"></label>
+      <label>Gasolina (R$/L)<input id="posto-gasolina" inputmode="decimal" value="6,30"></label>
+      <label>Km/L com etanol<input id="kml-etanol" inputmode="decimal" value="9"></label>
+      <label>Km/L com gasolina<input id="kml-gasolina" inputmode="decimal" value="12,5"></label>
+    </form>
+    <dl aria-live="polite">
+      <div class="forte"><dt>Compensa mais</dt><dd id="c-melhor"></dd></div>
+      <div><dt>Etanol</dt><dd id="c-etanol"></dd></div>
+      <div><dt>Gasolina</dt><dd id="c-gasolina"></dd></div>
+    </dl>
+  </section>
+</main>
+<script src="calculos.js"></script>
+<script src="dados-ficticios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
