@@ -1,11 +1,12 @@
 (function () {
   'use strict';
-  const { resumoDoDia, resumoDoPeriodo, compararCombustivel } = window.Calculos;
+  const { resumoDoDia, resumoDoPeriodo, compararCombustivel, progressoDaMeta, situacaoDoServico, planilha } = window.Calculos;
   const el = (id) => document.getElementById(id);
 
   const reais = (v) => (v === null ? '—' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
   const horas = (min) => `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`;
-  const ler = (id) => Number(el(id).value.trim().replace(',', '.'));
+  // Aceita 1300, 1.300 e 1.300,50.
+  const ler = (id) => Number(el(id).value.trim().replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
   const escrever = (id, texto) => { el(id).textContent = texto; };
 
   function painel() {
@@ -53,10 +54,61 @@
     escrever('c-gasolina', r ? `${reais(r.gasolina)} por km` : '—');
   }
 
+  function simularMeta() {
+    const { lucro } = resumoDoPeriodo(window.DIAS_FICTICIOS);
+    const r = progressoDaMeta(lucro, ler('m-meta'));
+    el('m-barra').value = r ? Math.min(100, r.porcento) : 0;
+    escrever('m-porcento', r ? `${r.porcento}%` : '—');
+    escrever('m-falta', r ? reais(r.falta) : '—');
+  }
+
+  function simularServicos() {
+    const linhas = window.SERVICOS_FICTICIOS.map((servico) => {
+      const r = situacaoDoServico({ ...servico, kmAtual: ler('s-km') });
+      const item = document.createElement('div');
+      const nome = document.createElement('dt');
+      const situacao = document.createElement('dd');
+      nome.textContent = servico.nome;
+      situacao.textContent = r.faltam >= 0
+        ? `${r.situacao}: faltam ${r.faltam.toLocaleString('pt-BR')} km`
+        : `${r.situacao}: passou ${(-r.faltam).toLocaleString('pt-BR')} km`;
+      situacao.className = r.situacao === 'Em dia' ? '' : 'atencao';
+      item.append(nome, situacao);
+      return item;
+    });
+    el('s-lista').replaceChildren(...linhas);
+  }
+
+  function historico() {
+    for (const d of window.DIAS_FICTICIOS) {
+      const r = resumoDoDia(d);
+      const linha = el('h-linhas').insertRow();
+      for (const texto of [d.dia, reais(r.ganhos), reais(r.custos), reais(r.lucro), `${r.km} km`, horas(r.min)]) {
+        linha.insertCell().textContent = texto;
+      }
+    }
+  }
+
+  function baixarPlanilha() {
+    // O \ufeff no início faz o Excel reconhecer os acentos.
+    const arquivo = new Blob(['\ufeff' + planilha(window.DIAS_FICTICIOS)], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(arquivo);
+    link.download = 'semana-exemplo.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  el('m-meta').addEventListener('input', simularMeta);
+  el('s-km').addEventListener('input', simularServicos);
+  el('h-baixar').addEventListener('click', baixarPlanilha);
   el('form-dia').addEventListener('input', simularDia);
   el('form-posto').addEventListener('input', simularPosto);
   for (const f of document.forms) f.addEventListener('submit', (e) => e.preventDefault());
   painel();
   simularDia();
   simularPosto();
+  simularMeta();
+  simularServicos();
+  historico();
 })();

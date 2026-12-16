@@ -34,6 +34,26 @@
     </div>
   </section>
 
+  <section id="meta">
+    <h2>Meta da semana</h2>
+    <form>
+      <label>Meta de lucro (R$)<input id="m-meta" inputmode="decimal" value="1300"></label>
+    </form>
+    <progress id="m-barra" max="100" value="0" aria-label="Progresso da meta"></progress>
+    <dl aria-live="polite">
+      <div class="forte"><dt>Alcançado</dt><dd id="m-porcento"></dd></div>
+      <div><dt>Falta</dt><dd id="m-falta"></dd></div>
+    </dl>
+  </section>
+
+  <section id="carro">
+    <h2>Manutenção por km</h2>
+    <form>
+      <label>Odômetro atual (km)<input id="s-km" inputmode="numeric" value="45600"></label>
+    </form>
+    <dl id="s-lista" aria-live="polite"></dl>
+  </section>
+
   <section id="dia">
     <h2>Simular um dia</h2>
     <form id="form-dia">
@@ -66,6 +86,17 @@
       <div><dt>Etanol</dt><dd id="c-etanol"></dd></div>
       <div><dt>Gasolina</dt><dd id="c-gasolina"></dd></div>
     </dl>
+  </section>
+
+  <section id="historico" class="largo">
+    <h2>Histórico da semana</h2>
+    <div class="rolagem">
+      <table>
+        <thead><tr><th>Dia</th><th>Ganhos</th><th>Custos</th><th>Lucro</th><th>Km</th><th>Horas</th></tr></thead>
+        <tbody id="h-linhas"></tbody>
+      </table>
+    </div>
+    <button type="button" id="h-baixar">Baixar planilha (CSV)</button>
   </section>
 </main>
 <script src="calculos.js"></script>

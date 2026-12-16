@@ -1,6 +1,6 @@
 # Como o Corrida Fácil funciona
 
-Visão geral do app oficial, sem detalhes internos de implementação.
+Visão geral do app oficial, sem detalhes internos de implementação. [Voltar ao início](../README.md)
 
 ## Caminho dos dados
 
@@ -41,11 +41,7 @@ Nesse carro o etanol compensa, ainda que por pouco.
 - **Internet instável é normal.** Um lançamento feito sem sinal não pode se perder.
 - **Dados do motorista são privados.** O acesso exige login, e esta demonstração não usa nenhum dado real.
 
-## Código da demonstração
-
-| Arquivo | Papel |
-|---|---|
-| `demo/calculos.js` | Contas, em funções puras |
-| `demo/dados-ficticios.js` | Semana inventada |
-| `demo/app.js` | Liga as contas à tela |
-| `testes/calculos.test.js` | Testes das contas |
+## Leia também
+- [Telas do app](telas.md)
+- [Privacidade](privacidade.md)
+- [Entender e mexer na demonstração](tutoriais/5-mexer-na-demonstracao.md)

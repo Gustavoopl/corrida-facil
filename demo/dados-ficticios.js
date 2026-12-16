@@ -8,3 +8,9 @@ window.DIAS_FICTICIOS = [
   { dia: 'Sáb', ganhos: 360, combustivel: 90, outrosGastos: 30, km: 218, inicio: '15:00', fim: '02:00', pausa: 60 },
   { dia: 'Dom', ganhos: 150, combustivel: 40, outrosGastos: 10, km: 96, inicio: '09:00', fim: '14:00', pausa: 20 },
 ];
+
+window.SERVICOS_FICTICIOS = [
+  { nome: 'Óleo do motor', kmUltimaVez: 41000, intervalo: 5000 },
+  { nome: 'Alinhamento', kmUltimaVez: 36800, intervalo: 10000 },
+  { nome: 'Pastilhas de freio', kmUltimaVez: 24500, intervalo: 20000 },
+];

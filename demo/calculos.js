@@ -51,7 +51,31 @@
     return { etanol, gasolina, melhor: etanol < gasolina ? 'Etanol' : 'Gasolina' };
   }
 
-  const api = { jornada, resumoDoDia, resumoDoPeriodo, compararCombustivel };
+  // Quanto da meta já foi alcançado e quanto ainda falta.
+  function progressoDaMeta(valor, meta) {
+    if (numero(meta) <= 0) return null;
+    return { porcento: Math.round((numero(valor) / numero(meta)) * 100), falta: Math.max(0, numero(meta) - numero(valor)) };
+  }
+
+  // Situação de um serviço só pelo km: em dia, em breve (últimos 10%) ou vencido.
+  function situacaoDoServico({ kmAtual, kmUltimaVez, intervalo }) {
+    if (numero(intervalo) <= 0) return null;
+    const faltam = numero(kmUltimaVez) + numero(intervalo) - numero(kmAtual);
+    const situacao = faltam < 0 ? 'Vencido' : faltam <= numero(intervalo) * 0.1 ? 'Em breve' : 'Em dia';
+    return { faltam, situacao };
+  }
+
+  // Planilha com ponto e vírgula e vírgula decimal, como o Excel em português espera.
+  function planilha(dias) {
+    const n = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+    const linhas = dias.map((d) => {
+      const r = resumoDoDia(d);
+      return [d.dia, n(r.ganhos), n(r.custos), n(r.lucro), n(r.km), n(r.min / 60)].join(';');
+    });
+    return ['Dia;Ganhos;Custos;Lucro;Km;Horas', ...linhas].join('\r\n');
+  }
+
+  const api = { jornada, resumoDoDia, resumoDoPeriodo, compararCombustivel, progressoDaMeta, situacaoDoServico, planilha };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Calculos = api;
 })(typeof window !== 'undefined' ? window : globalThis);
